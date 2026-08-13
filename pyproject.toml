@@ -1,0 +1,30 @@
+[project]
+name = "ma-contabil-automacao"
+version = "0.1.0"
+description = "Automacao desktop para envio de guias INSS e Simples Nacional da M.A. Contabil."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "PySide6>=6.8",
+    "openpyxl>=3.1",
+    "google-api-python-client>=2.0",
+    "google-auth-httplib2>=0.2",
+    "google-auth-oauthlib>=1.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+build = [
+    "pyinstaller>=6.0",
+]
+
+[project.scripts]
+ma-contabil = "ma_contabil_automacao.app:main"
+ma-contabil-diagnostico = "ma_contabil_automacao.tools.diagnose:main"
+ma-contabil-modelo-clientes = "ma_contabil_automacao.tools.create_client_template:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
